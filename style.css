@@ -1,0 +1,798 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Roboto", sans-serif;
+    outline:none;
+}
+:root {
+  --night: #0c120cff;
+  --vivid-sky-blue: #57c4ebff;
+  --blue-crayol: #0376e8ff;
+  --white: #ffffffff;
+  --big-font: 6rem;
+  --p-font: 1.1rem;
+}
+html {
+  scroll-behavior: smooth;
+}
+body{
+  display:grid;
+  place-items:center;
+  align-content:center;
+  min-height:100vh;
+}
+section {
+  transition: transform 0.5s;
+}
+section.show {
+  transform: translateY(0);
+}
+.hidden{
+  opacity:0;
+  transition:all 1s;
+}
+.show{
+  opacity:1;
+}
+
+.hero{
+  width:100%;
+  min-height:120vh;
+  background-image:linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(images/blackbusiness-one.png);
+  background-position: center -40px; /* Change this line */
+  background-size:cover;
+  padding:10px 10%;
+  overflow:hidden;
+  transition: background-position 0.5s;
+  scroll-margin-top: 60px
+}
+
+nav{
+    padding:10px 0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.logo{
+    width:150px;
+}
+nav ul li{
+    display:inline-block;
+    list-style:none;
+    margin: 10px  15px;
+}
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight: 600;
+}
+.hero nav a:hover {
+    color:  #57c4ebff;
+  }
+.content{
+    margin-top: 10%;
+    max-width:600px;
+}
+.content h1{
+    font-size:36px;
+    color:white;
+}
+.content p{
+    margin:10px 0px 30px;
+    color:white;
+    font-size:24px;
+    animation-delay:0.5s;
+}
+.contact-btn {
+  /* Add a border */
+  border: none; /* remove the default border */
+  border-radius: 5px; /* add a slight rounded corner effect */
+  padding: 10px 20px; /* add some padding to make the button look more prominent */
+  background-color: #007bff; 
+  color:#333; 
+  cursor: pointer; 
+  transition: background-color 0.3s ease, color 0.3s ease; 
+}
+.contact-btn:hover {
+  background-color: #0069d9; /* change the background color on hover */
+  color: #fff; /* change the text color on hover */
+}
+
+.home-btn{
+  border: 1px solid #333; 
+  border-radius: 5px; 
+  padding: 10px 20px;
+  background-color:#007bff; 
+  color: #333;
+  text-decoration: none; 
+  cursor: pointer; 
+  animation-delay:1s;
+}
+.anim {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: moveup 0.5s linear forwards;
+}
+
+@keyframes moveup {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+
+.home-btn:hover {
+  background-color: #007bff; /* change the background color on hover */
+  color: #fff; /
+}
+@media only screen and (max-width: 768px) {
+    .hero nav {
+      flex-direction: column;
+    }
+    .hero nav ul {
+      flex-direction: column;
+    }
+    .hero nav li {
+      margin-right: 0;
+    }
+    .hero nav a {
+      font-size: 20px;
+    }
+    .hero .content {
+      padding: 1rem;
+    }
+    .hero h1 {
+      font-size: 30px;
+    }
+    .hero p {
+      font-size: 20px;
+    }
+    .hero .home-btn {
+      font-size: 14px;
+    }
+  }
+  @media only screen and (max-width: 1336px){
+.hero{
+    width:100%;
+    min-height:70vh;
+}
+  }
+
+  /*navbar ends*/
+
+
+  /* conntainer begins*/
+  .container h2 {
+    font-size: 3rem;
+    color: #333;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .container .text h4 {
+    font-size: 1.2rem;
+    color: #fff;
+    background-color: #333;
+    padding: 0.5rem 1rem;
+  }  
+
+  .container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #007bff;
+    border: 1px solid #ddd;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.5s;
+  }
+  .container.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  
+  .text {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .text h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  
+  .row-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .container-box {
+    background-color: #fff;
+    margin: 20px;
+    padding: 20px;
+    width: calc(25% - 40px);
+    border: 1px solid #ddd;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.5s ease-in-out;
+  }
+  .container-box:hover {
+    transform: scale(1.1);
+  }
+ 
+  
+  .container-img {
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    border-radius: 50%;
+  }
+  
+  .container-img img {
+    border-radius: 50%;
+    object-fit: scale-down;
+    transition: transform 2s ease-in;
+  }
+  .container-img img:hover {
+    transform: scale(2);
+    border-radius: 50%;
+  }
+  
+  .container-box h4 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  @media only screen and (max-width: 768px) {
+    .container-box {
+      width: calc(50% - 20px); 
+      transition: transform 0.5s ease-in-out;
+    }
+    .container-box:hover {
+      transform: scale(0.5);
+    }
+  }
+  
+  @media only screen and (max-width: 480px) {
+    .container-box {
+      width: 100%; 
+      transition: transform 0.5s ease-in-out;
+    }
+    .container-box:hover {
+      transform: scale(0.3);
+    }
+  }
+   /* conntainer ends*/
+   /*About us */
+   
+   .about-us {
+    background-color: #f7f7f7;
+    padding: 100px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .about-us {
+    transform: translateY(20px);
+    opacity: 0;
+    transition: transform 3s, opacity 2s;
+  }
+  
+  .about-us.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  
+  .about-us-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .about-us-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .image-wrapper {
+    width: 50%;
+    margin: 20px;
+  }
+  
+  .text-wrapper {
+    width: 50%;
+    margin: 20px;
+  }
+  
+  .image-wrapper {
+    width: 40%;
+    margin-right: 20px;
+  }
+  
+  .image-wrapper img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .text-wrapper {
+    width: 60%;
+  }
+  
+  .text-wrapper h1 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #57c4ebff;
+
+  }
+  
+  .text-wrapper p {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #666;
+    padding:5px;
+  }
+  
+  @media (max-width: 768px) {
+    .about-us-content {
+      flex-direction: column;
+    }
+  
+    .image-wrapper {
+      width: 100%;
+      margin-right: 10px;
+      margin-bottom: 20px;
+    }
+  
+    .text-wrapper {
+      width: 100%;
+    }
+  }
+
+   /*About us ends*/
+/*footer*/
+/* Footer styles */
+.footer {
+  background-color: #333; /* Dark gray background */
+  color: #007bff; /* White text color */
+  padding: 20px; /* Add some padding to the footer */
+  clear: both; /* Clear floats */
+}
+
+.footer-container {
+  max-width: 1200px; /* Set a maximum width for the footer container */
+  margin: 0 auto; /* Center the footer container */
+  padding: 20px; /* Add some padding to the footer container */
+  display: flex; /* Use flexbox to layout the footer columns */
+  flex-wrap: wrap; /* Allow the footer columns to wrap to the next line */
+  justify-content: space-between; /* Space the footer columns evenly */
+}
+
+.footer-column {
+  flex-basis: 25%; /* Set the initial width of each footer column */
+  margin: 20px; /* Add some margin to each footer column */
+}
+
+.footer-column h4 {
+  margin-top: 0; /* Remove the top margin from the h4 headings */
+}
+
+.footer-column ul {
+  list-style: none; /* Remove the bullet points from the list */
+  padding: 0; /* Remove the padding from the list */
+  margin: 0; /* Remove the margin from the list */
+}
+
+.footer-column li {
+  margin-bottom: 10px;
+  display: inline-block;
+  font-size:14px;
+}
+
+.footer-column li:before {
+  content: ""; /* Add a bullet point to each list item */
+  margin-right: 10px; /* Add some space between the bullet point and the text */
+  color: #ccc; /* Light gray color for the bullet point */
+}
+
+.footer-bottom {
+  background-color: #444; /* Darker gray background for the footer bottom */
+  padding: 10px; /* Add some padding to the footer bottom */
+  text-align: center; /* Center the text in the footer bottom */
+}
+
+.footer-bottom p {
+  margin: 0;
+  color:white; /* Remove the margin from the paragraph in the footer bottom */
+}
+@media (max-width: 980px) {
+  .footer-column {
+    flex-basis: 50%;
+  }
+  .footer-column li {
+    margin-bottom: 10px;
+    display: inline-block;
+    font-size:12px;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .footer-column {
+    flex-basis: 100%;
+  }
+  .footer-column h4 {
+    font-size: 18px;
+  }
+  .footer-column p {
+    font-size: 12px;
+  }
+  .footer-column li {
+    margin-bottom: 10px;
+    display: inline-block;
+    font-size:14px;
+  }
+ 
+  
+}
+/*footer end*/
+/*objective*/
+.main-section {
+  animation: fadeInUp 4s ease-out;
+  background-color: #f7f7fF; /* light gray background */
+  padding: 40px; /* add some padding to the section */
+}
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.header-text {
+  text-align: center; /* center the header text */
+  margin-bottom: 20px; /* add some margin below the header text */
+}
+
+.header-text h2 {
+  font-size: 24px; /* increase the font size of the header text */
+  font-weight: bold; /* make the header text bold */
+  color: #57c4ebff; /* dark gray color for the header text */
+}
+
+.item-row {
+  display: flex; /* make the item row a flex container */
+  flex-wrap: wrap; /* allow the items to wrap to the next line */
+  justify-content: center; /* center the items horizontally */
+}
+
+.info-box {
+  width: 30%; /* set the width of each info box to 30% */
+  margin: 20px; /* add some margin around each info box */
+  background-color: #fff; /* white background for each info box */
+  border: 1px solid #ddd; /* light gray border around each info box */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4); /* add a subtle box shadow */
+}
+
+.image-container {
+  width: 100%; /* make the image container full width */
+  height: 150px; /* set the height of the image container */
+  overflow: hidden; /* hide any overflow from the image */
+}
+
+.image-container img {
+  width: 100%; /* make the image full width */
+  height: 100%; /* make the image full height */
+  object-fit: cover; /* make the image cover the entire container */
+}
+
+.info-box h4 {
+  font-size: 18px; /* increase the font size of the heading */
+  font-weight:800; /* make the heading bold */
+  margin-top: 10px; /* add some margin above the heading */
+}
+
+.info-box p {
+  font-size: 16px; /* increase the font size of the paragraph */
+  margin-bottom: 20px; /* add some margin below the paragraph */
+}
+/*objective*/
+/*services*/
+.wrapp{
+  text-align: center; /* center the text horizontally */
+    margin: 0 auto;
+}
+.wrapp h1{
+  font-size: 36px;
+   color: #57c4ebff;
+}
+.wrapp p{
+  margin-bottom: 20px;
+  color:block;
+}
+.containe {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 20px;
+}
+
+.card {
+  background-color: #007bff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin: 10px;
+  padding: 20px;
+  width: 300px;
+  text-align: center;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out; /* add transition property */
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  color:#57c4ebff;
+}
+
+.card h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.card i {
+  font-size: 48px;
+  color: #007bff;
+  margin-bottom: 10px;
+}
+@media (max-width: 767px) {
+  .main-section {
+    max-width: 100%;
+    margin: 0 20px;
+    padding: 20px;
+  }
+  .header-text {
+    font-size: 18px;
+  }
+  .item-row {
+    flex-direction: column;
+  }
+  .info-box {
+    width: 100%;
+    margin: 20px 0;
+  }
+  .image-container {
+    height: 100px;
+  }
+}
+/*services ends*/
+
+//animation of about page//
+
+// contact us page//
+/* Contact Page CSS */
+
+
+.contact-page {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.contact-page h1 {
+  margin-top: 0;
+  font-size: 24px;
+  font-weight: bold;
+  color: #337ab7;
+}
+
+.contact-page p {
+  margin-bottom: 20px;
+}
+
+/* Form Styles */
+
+.contact-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-form label {
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #337ab7;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"] {
+  width: 100%;
+  height: 40px;
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.contact-form textarea {
+  width: 100%;
+  height: 100px;
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+.contact-form button[type="submit"] {
+  width: 100%;
+  height: 40px;
+  margin-top: 20px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #337ab7;
+  color: #fff;
+  cursor: pointer;
+}
+
+.contact-form button[type="submit"]:hover {
+  background-color: #23527c;
+}
+
+/* Responsive Styles */
+
+@media only screen and (max-width: 768px) {
+  .contact-page {
+    margin: 20px auto;
+    padding: 10px;
+  }
+  .contact-form label {
+    font-size: 14px;
+  }
+  .contact-form input[type="text"],
+  .contact-form input[type="email"],
+  .contact-form input[type="tel"] {
+    height: 30px;
+    margin-bottom: 15px;
+  }
+  .contact-form textarea {
+    height: 80px;
+    margin-bottom: 15px;
+  }
+  .contact-form button[type="submit"] {
+    height: 30px;
+    margin-top: 15px;
+  }
+}
+
+@media only screen and (max-width: 480px) {
+  .contact-page {
+    margin: 10px auto;
+    padding: 5px;
+  }
+  .contact-form label {
+    font-size: 12px;
+  }
+  .contact-form input[type="text"],
+  .contact-form input[type="email"],
+  .contact-form input[type="tel"] {
+    height: 25px;
+    margin-bottom: 10px;
+  }
+  .contact-form textarea {
+    height: 60px;
+    margin-bottom: 10px;
+  }
+  .contact-form button[type="submit"] {
+    height: 25px;
+    margin-top: 10px;
+  }
+}
+//partship//
+.client-in {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 40px; /* add gap between images */
+  flex-direction: row; /* ensure images are in a row */
+  align-items: center; /* vertically center the images */
+  padding: 20px; /* add some padding around the images */
+  background-color:#23527c; /* add a light gray background */
+  border-radius: 20px; /* add a subtle border radius */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* add a soft box shadow */
+}
+
+.client h1 {
+  text-align: center; /* center the heading text */
+  font-size: 24px; /* increase the font size for better readability */
+  font-weight: bold; /* make the heading bold */
+  margin-bottom: 20px; /* add some space between the heading and images */
+  color: #333; /* darken the text color for better contrast */
+}
+
+.client-in li {
+  margin: 10px;
+  width: auto; /* set width to auto to make images horizontal */
+  display: inline-block; /* add display: inline-block to make images horizontal */
+  transform: scale(1); /* add a subtle scale effect on hover */
+  transition: transform 0.3s ease-in-out; /* add a smooth transition effect */
+}
+
+.client-in li:hover {
+  transform: scale(1.05); /* increase the scale on hover */
+}
+
+.client-in img {
+  width: 150px; /* set a fixed width for the images */
+  height: 100px; /* set a fixed height for the images */
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* add a soft box shadow */
+}
+@media (max-width: 768px) {
+  .client-in {
+    flex-wrap: wrap; /* wrap the images to the next line */
+    justify-content: center; /* center the images */
+  }
+  .client-in li {
+    width: calc(50% - 10px); /* set a fixed width for the images on smaller screens, with a 10px gap */
+    margin: 10px; /* adjust the margin for smaller screens */
+  }
+  .client-in img {
+    width: 100%; /* set the image width to 100% on smaller screens */
+    height: auto; /* set the image height to auto on smaller screens */
+  }
+}
+
+/* For screens with a maximum width of 480px (mobile devices) */
+@media (max-width: 480px) {
+  .client-in {
+    flex-direction: column; /* stack the images vertically on mobile devices */
+  }
+  .client-in li {
+    width: 100%; /* set the image width to 100% on mobile devices */
+    margin: 10px 0; /* adjust the margin for mobile devices */
+  }
+  .client-in img {
+    width: 100%; /* set the image width to 100% on mobile devices */
+    height: auto; /* set the image height to auto on mobile devices */
+  }
+}
+//partship ends her//

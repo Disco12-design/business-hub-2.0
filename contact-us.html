@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Business Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="hero">
+        <nav>
+          <a href="index.html"><img src="images/logobusi-removebg.png" class="logo"></a>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact-us.html"><button class="contact-btn anime">Contact Us</button></a></li>
+          </ul>
+        </nav>
+        <div class="content anim ">
+          <h1 class="anim">Contact Us</h1>
+          <p class="anim">
+            Hire us for tailored solutions that drive growth and streamline your operations. Whether you're a start-up or established business, we provide the tools and expertise needed for sustainable success.</p>
+          <a href="contact-us.html" class="home-btn anim"> Contact Us</a>
+        </div>
+      </section>
+    
+      <!-- Contact Page HTML -->
+      <section class="contact-page">
+        <h1>Get in Touch</h1>
+        <p>Fill out the form below to book our services.</p>
+        <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          
+          <!-- Your Web3Forms Access Key -->
+          <input type="hidden" name="access_key" value="8ae5542f-7361-4d0e-a60a-632ab2cb74a1">
+      
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required>
+      
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required>
+      
+          <label for="phone">Phone:</label>
+          <input type="tel" id="phone" name="phone" required>
+      
+          <label for="message">Message:</label>
+          <textarea id="message" name="message" required></textarea>
+      
+          <!-- Hidden fields for additional metadata -->
+          <input type="hidden" name="subject" value="New Booking Request">
+          <input type="hidden" name="redirect" value="https://yourdomain.com/thank-you">
+      
+          <button type="submit">Book Now</button>
+        </form>
+      </section>
+      
+               
+    
+    <script src="script.js"></script>
+</body>
+</html>
